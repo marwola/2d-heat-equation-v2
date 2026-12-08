@@ -1,11 +1,11 @@
 import numpy as np
 
 # Grid
-Nr = 70
-Nz = 110
+Nr = 30
+Nz = 180
 N = Nr * Nz
 
-r_max = 100.0
+r_max = 50.0
 z_max = -1000.0
 
 r_nodes = np.linspace(0, 1, Nr) ** 1.8 * r_max
@@ -44,4 +44,4 @@ r_wall = r_nodes[idx_r_wall]
 dr_wall = (r_nodes[idx_r_wall + 1] - r_nodes[idx_r_wall]) / 2
 
 # Simulation time
-total_time = 3600 * 24 * 100
+total_time = 3600 * 24 * 4000
