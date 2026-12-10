@@ -141,7 +141,7 @@ def matrix_based_simulation(total_time):
 
         counter += dt
 
-        dt = min(dt * 1.005, p.dt_max * 2)
+        dt = min(dt * 1.0005, p.dt_max * 0.2)
         iteration += 1
 
         u_2d = T.reshape(p.Nr, p.Nz)
@@ -177,7 +177,7 @@ def matrix_based_simulation(total_time):
                 f"Far: {far_t:7.3f} °C"
             )
 
-    with open("MATRIXpara.csv", "w", newline="") as file:
+    with open("Euler_matrix_method.csv", "w", newline="") as file:
         writer = csv.writer(file)
 
         writer.writerow([
@@ -217,8 +217,11 @@ def matrix_based_simulation(total_time):
     ax.set_xlabel("Radius r [m]")
     ax.set_ylabel("Depth z [m]")
     ax.set_title(
-        f"2D temperature distribution after {total_time / 86400:.1f} days"
+        f"2D temperature distribution after "
+        f"{round(total_time / 86400)} days "
+        f"(Euler-matrix-based method)"
     )
+    
 
     ax.invert_yaxis()
     ax.grid(True, color="white", linestyle="--", alpha=0.3)
@@ -242,3 +245,4 @@ def matrix_based_simulation(total_time):
 
 if __name__ == "__main__":
     T, elapsed_time, history = matrix_based_simulation(p.total_time)
+
