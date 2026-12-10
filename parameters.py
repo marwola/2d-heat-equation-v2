@@ -1,12 +1,12 @@
 import numpy as np
 
 # Grid
-Nr = 30
-Nz = 180
+Nr = 40
+Nz = 120
 N = Nr * Nz
 
 r_max = 50.0
-z_max = -1000.0
+z_max = -500.0
 
 r_nodes = np.linspace(0, 1, Nr) ** 1.8 * r_max
 z_nodes = np.linspace(0, 1, Nz) * z_max
@@ -20,7 +20,7 @@ alpha = lam / (c * rho)
 # Water properties
 m_dot = 2.0
 c_water = 4200
-alpha_conv = 150
+alpha_conv = 1500
 
 # Water inlet temperature
 T_inlet = 90.0
@@ -44,4 +44,4 @@ r_wall = r_nodes[idx_r_wall]
 dr_wall = (r_nodes[idx_r_wall + 1] - r_nodes[idx_r_wall]) / 2
 
 # Simulation time
-total_time = 3600 * 24 * 4000
+total_time = 3600 * 24 * 700
